@@ -1,0 +1,47 @@
+﻿# ===== JAVA / SPRING BOOT =====
+backend/target/
+backend/.mvn/repository/
+*.class
+*.jar
+*.war
+*.nar
+*.ear
+*.zip
+*.tar.gz
+*.rar
+
+# ===== NODE / REACT =====
+web-admin/node_modules/
+web-admin/dist/
+web-admin/.vite-temp/
+web-admin/node_modules/.vite/
+
+# ===== ANDROID =====
+mobile-app/.gradle/
+mobile-app/build/
+mobile-app/app/build/
+mobile-app/local.properties
+mobile-app/*.keystore
+mobile-app/google-services.json
+
+# ===== DATABASE =====
+database/*.sql.bak
+
+# ===== DOCKER =====
+.docker/
+
+# ===== IDE =====
+.idea/
+.vscode/
+*.suo
+*.ntvs*
+*.njsproj
+
+# ===== OS =====
+.DS_Store
+Thumbs.db
+
+# ===== ENVIRONMENT =====
+.env
+.env.local
+.env.production
