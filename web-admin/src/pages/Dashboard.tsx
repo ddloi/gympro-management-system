@@ -1,4 +1,4 @@
-﻿import { Users, CreditCard, Activity, TrendingUp, Clock, AlertCircle, CheckCircle, QrCode } from 'lucide-react';
+import { Users, CreditCard, Activity, TrendingUp, Clock, AlertCircle, CheckCircle, QrCode, Calendar, Star } from 'lucide-react';
 import { useAuth } from '../context/AuthContext';
 import { useNavigate } from 'react-router-dom';
 
@@ -45,10 +45,10 @@ export default function Dashboard() {
         {/* Quick Actions */}
         <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(160px, 1fr))', gap: 16, marginBottom: 32 }}>
           {[
-            { icon: '🏋️', label: 'Book a Class', color: '#00f0ff', onClick: () => navigate('/classes') },
-            { icon: '💳', label: 'Purchase Membership', color: '#7000ff', onClick: () => navigate('/buy-packages') },
-            { icon: '📋', label: 'Check-in History', color: '#00ff88', onClick: () => {} },
-            { icon: '⭐', label: 'Rate Services', color: '#ffaa00', onClick: () => {} },
+            { icon: <Calendar size={28} color="#00f0ff" />, label: 'Book a Class', color: '#00f0ff', onClick: () => navigate('/classes') },
+            { icon: <CreditCard size={28} color="#7000ff" />, label: 'Purchase Membership', color: '#7000ff', onClick: () => navigate('/buy-packages') },
+            { icon: <Clock size={28} color="#00ff88" />, label: 'Check-in History', color: '#00ff88', onClick: () => {} },
+            { icon: <Star size={28} color="#ffaa00" />, label: 'Rate Services', color: '#ffaa00', onClick: () => {} },
           ].map(action => (
             <div key={action.label} className="glass-panel" onClick={action.onClick}
               style={{ padding: 20, textAlign: 'center', cursor: 'pointer', transition: 'transform 0.2s', border: `1px solid ${action.color}22` }}
@@ -132,7 +132,7 @@ export default function Dashboard() {
             '3 members haven\'t visited in over 14 days',
             '2 lockers are overdue and need clearing',
             '5 VIP memberships expire in the next 3 days',
-          ].map((a, i) => <div key={i} style={{ fontSize: 13, color: 'var(--text-muted)', padding: '8px 0', borderBottom: '1px solid var(--border-color)' }}>⚠ {a}</div>)}
+          ].map((a, i) => <div key={i} style={{ fontSize: 13, color: 'var(--text-muted)', padding: '8px 0', borderBottom: '1px solid var(--border-color)' }}>• {a}</div>)}
         </div>
         <div className="glass-panel" style={{ padding: 20, border: '1px solid rgba(0,255,136,0.2)' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 12, color: 'var(--success)' }}>
@@ -142,7 +142,7 @@ export default function Dashboard() {
             'Nguyen Van A — Checked in at 14:05',
             'Tran Thi B — Purchased VIP membership',
             'Le Huu C — Booked Advanced Yoga class',
-          ].map((a, i) => <div key={i} style={{ fontSize: 13, color: 'var(--text-muted)', padding: '8px 0', borderBottom: '1px solid var(--border-color)' }}>✓ {a}</div>)}
+          ].map((a, i) => <div key={i} style={{ fontSize: 13, color: 'var(--text-muted)', padding: '8px 0', borderBottom: '1px solid var(--border-color)' }}>• {a}</div>)}
         </div>
       </div>
 
@@ -150,7 +150,7 @@ export default function Dashboard() {
       <div className="glass-panel">
         <div style={{ padding: '20px 24px', borderBottom: '1px solid var(--border-color)', display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
           <h2 style={{ fontSize: 18 }}>Recent Check-ins</h2>
-          <button onClick={() => navigate('/members')} style={{ background: 'none', border: 'none', color: 'var(--primary)', cursor: 'pointer', fontSize: 14 }}>View all →</button>
+          <button onClick={() => navigate('/members')} style={{ background: 'none', border: 'none', color: 'var(--primary)', cursor: 'pointer', fontSize: 14 }}>View all → →</button>
         </div>
         <table className="premium-table">
           <thead><tr><th>Member</th><th>Card / RFID</th><th>Time</th><th>Locker</th><th>Status</th></tr></thead>
