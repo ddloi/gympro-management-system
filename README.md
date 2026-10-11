@@ -1,168 +1,103 @@
-﻿# GymPro — Comprehensive Gym Management System
+# 🏋️ GymPro — Enterprise Full-Stack Gym Management Platform
 
 <p align="center">
   <img src="https://img.shields.io/badge/React-19-61DAFB?style=for-the-badge&logo=react&logoColor=black" />
   <img src="https://img.shields.io/badge/TypeScript-5.x-3178C6?style=for-the-badge&logo=typescript&logoColor=white" />
-  <img src="https://img.shields.io/badge/Vite-8.x-646CFF?style=for-the-badge&logo=vite&logoColor=white" />
   <img src="https://img.shields.io/badge/Spring_Boot-3.x-6DB33F?style=for-the-badge&logo=springboot&logoColor=white" />
   <img src="https://img.shields.io/badge/MySQL-8.x-4479A1?style=for-the-badge&logo=mysql&logoColor=white" />
   <img src="https://img.shields.io/badge/Android-Kotlin-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white" />
   <img src="https://img.shields.io/badge/Docker-Compose-2496ED?style=for-the-badge&logo=docker&logoColor=white" />
-  <img src="https://img.shields.io/badge/Deployed-Vercel-000?style=for-the-badge&logo=vercel&logoColor=white" />
+  <img src="https://img.shields.io/badge/Developer-ddloi-58A6FF?style=for-the-badge&logo=github&logoColor=white" />
 </p>
 
 <p align="center">
-  A full-stack gym management platform featuring a <strong>Web Admin Dashboard</strong>, <strong>Spring Boot REST API</strong>, <strong>MySQL Database</strong>, and an <strong>Android Mobile App</strong> — designed for multi-role operations: Admin, Receptionist, Personal Trainer, and Member.
+  A production-grade, multi-role fitness & gym management system featuring a <strong>React 19 Web Admin</strong>, <strong>Spring Boot REST API</strong>, <strong>MySQL Database</strong>, and a native <strong>Android Mobile App</strong>, engineered by <strong>Đặng Đại Lợi (<a href="https://github.com/ddloi">@ddloi</a>)</strong>.
 </p>
 
 <p align="center">
-  <a href="https://gym-pro-web-admin.vercel.app"><strong>🌐 Live Demo (Web Admin)</strong></a>
+  <a href="https://gym-pro-web-admin.vercel.app"><strong>🌐 Live Production Demo (Web Admin)</strong></a>
 </p>
 
 ---
 
-## System Architecture
+## 📸 Application Showcase
 
-```
-gym-management-system/
-├── web-admin/          # React + TypeScript + Vite (Vercel)
-├── backend/            # Spring Boot REST API (Java 17)
-├── mobile-app/         # Android App (Kotlin + Jetpack Compose)
+<p align="center">
+  <img src="assets/dashboard_demo.png" alt="GymPro Dashboard Overview" width="95%" />
+  <br/>
+  <em>Overview Dashboard: Real-time financial metrics, member check-in queue, revenue balance charts, and KPI telemetry.</em>
+</p>
+
+---
+
+## 🏗️ System Architecture
+
+```text
+gympro-management-system/
+├── web-admin/          # React 19 + TypeScript + Vite + Tailwind CSS (Vercel)
+├── backend/            # Spring Boot 3 RESTful API (Java 17 / Kotlin)
+├── mobile-app/         # Native Android App (Kotlin + Jetpack Compose)
 └── database/
-    ├── schema.sql      # Full database schema
-    └── data.sql        # Sample seed data
+    ├── schema.sql      # 3NF relational database schema & indexes
+    └── data.sql        # Realistic sample seed data for testing
 ```
 
 ---
 
-## Features
+## 🌟 Key Functional Modules
 
-### Web Admin Dashboard
-| Module | Features |
-|---|---|
-| **Dashboard** | Live stats, revenue overview, recent check-ins, system alerts |
-| **Member Management** | CRUD, RFID/QR search, membership renewal, lock/unlock |
-| **Class Schedule** | Weekly view, book/cancel group classes (Yoga, HIIT, Zumba, Boxing) |
-| **Membership Purchase** | Multi-step checkout, payment gateway integration (VNPay, MoMo, ZaloPay) |
+### 1. Web Admin & Receptionist Dashboard
+| Module | Features & Capabilities |
+| :--- | :--- |
+| **KPI Analytics** | Real-time income, expense tracking, net profit margin, and active membership counters |
+| **Member Management** | Fast member search via RFID/QR code, membership renewal, check-in logs, account lock/unlock |
+| **Class Scheduling** | Interactive weekly schedule management, booking capacity limits (Yoga, HIIT, Boxing) |
+| **Payment Gateway** | Multi-step checkout with simulated QR payments (VNPay, MoMo, ZaloPay) |
 
-### Role-Based Access
-- **Admin / Receptionist** — Full management dashboard
-- **Member** — Personal dashboard, booking, membership purchase
+### 2. Spring Boot Backend API
+- **Authentication:** Stateless JWT Token with Role-Based Access Control (Admin, Receptionist, Trainer, Member).
+- **ORM & Persistence:** Spring Data JPA with Hibernate, connection pooling, and transactional integrity.
+- **Dockerized Environment:** 1-Command startup via `docker-compose.yml`.
 
-### Backend API (Spring Boot)
-- JWT Authentication & Authorization
-- RESTful endpoints for members, classes, orders, check-ins
-- MySQL database with Docker Compose
-
-### Mobile App (Android)
-- Member-facing app with class booking and QR check-in
+### 3. Native Android Mobile App
+- Member self-service mobile client with personal QR check-in, class booking, and subscription renewal alerts.
 
 ---
 
-## Quick Start
+## 🚀 Quick Start Guide
 
-### Option 1: Web Admin Only (No Backend Required)
+### 1. Web Admin Only (Mock Mode - Instant Launch)
 
 ```bash
-cd web-admin
+git clone https://github.com/ddloi/gympro-management-system.git
+cd gympro-management-system/web-admin
 npm install
 npm run dev
 ```
+Open **[http://localhost:5173](http://localhost:5173)** in your browser.
 
-Open [http://localhost:5173](http://localhost:5173)
-
-**Demo Credentials:**
-- Admin: `admin / admin123`
-- Member: `member1 / admin123`
-
-> If the backend is offline, the app automatically uses mock data for demo purposes.
+**Demo Accounts:**
+- **Admin:** `admin` / `admin123`
+- **Member:** `member1` / `admin123`
 
 ---
 
-### Option 2: Full Stack with Docker
+### 2. Full Stack Deployment with Docker
 
 ```bash
-# Start database + backend
+# Launch MySQL and Spring Boot backend
 docker-compose up -d
 
-# Start web admin
+# Start Web Admin interface
 cd web-admin && npm install && npm run dev
 ```
 
 ---
 
-### Option 3: Manual Setup
+## 👨‍💻 Author & Contact
 
-#### 1. Database (MySQL)
-```bash
-mysql -u root -p
-CREATE DATABASE gym_pro;
-USE gym_pro;
-SOURCE database/schema.sql;
-SOURCE database/data.sql;
-```
-
-#### 2. Backend (Spring Boot)
-```bash
-cd backend
-./mvnw spring-boot:run
-# API runs on http://localhost:8080
-```
-
-#### 3. Web Admin (React + Vite)
-```bash
-cd web-admin
-npm install
-npm run dev
-```
-
-#### 4. Android App
-Open `mobile-app/` in Android Studio, sync Gradle, and run on an emulator or device.
-
----
-
-## Tech Stack
-
-| Layer | Technology |
-|---|---|
-| **Frontend** | React 19, TypeScript, Vite 8, React Router |
-| **Styling** | Pure CSS with glassmorphism & CSS variables |
-| **Icons** | Lucide React |
-| **Backend** | Spring Boot 3, Java 17, Spring Security, JWT |
-| **Database** | MySQL 8, Hibernate ORM |
-| **Mobile** | Android (Kotlin), Jetpack components |
-| **DevOps** | Docker, Docker Compose |
-| **Deployment** | Vercel (web-admin) |
-
----
-
-## API Endpoints
-
-| Method | Endpoint | Description |
-|---|---|---|
-| POST | `/api/auth/login` | Authenticate and get JWT token |
-| GET | `/api/members` | List all members (Admin only) |
-| POST | `/api/members` | Create new member |
-| PUT | `/api/members/{id}` | Update member details |
-| GET | `/api/classes` | Get class schedule |
-| POST | `/api/checkin` | Record member check-in |
-| GET | `/api/dashboard/stats` | Get dashboard statistics |
-
----
-
-## Screenshots
-
-> Run locally or visit the [live demo](https://gym-pro-web-admin.vercel.app) to see the full UI.
-
----
-
-## Author
-
-**DataZenLab**
-- GitHub: [@DataZenLab](https://github.com/DataZenLab)
-
----
-
-## License
-
-This project is licensed under the **MIT License**.
+- **Developer:** Đặng Đại Lợi
+- **GitHub:** [@ddloi](https://github.com/ddloi)
+- **Email:** [dangdailoi732006@gmail.com](mailto:dangdailoi732006@gmail.com)
+- **LinkedIn:** [ddloi](https://www.linkedin.com/in/ddloi)
+- **Institution:** HUFLIT (Ho Chi Minh City University of Foreign Languages & Information Technology)
