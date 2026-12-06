@@ -1,57 +1,91 @@
-import { createContext, useContext, useState, useEffect, type ReactNode } from 'react';
+import { useCallback, useEffect, useState, type ReactNode } from 'react';
 import axios from 'axios';
+import { api, setAuthToken } from '../lib/api';
+import { AuthContext, isDemoUser, type User } from './auth-context';
 
-interface User {
-  id: number;
-  username: string;
-  email: string;
-  roles: string[];
-  token: string;
-}
+const STORAGE_KEY = 'gym_user';
 
-interface AuthContextType {
-  user: User | null;
-  login: (userData: User) => void;
-  logout: () => void;
-  isAuthenticated: boolean;
-}
-
-const AuthContext = createContext<AuthContextType | undefined>(undefined);
-
-export function AuthProvider({ children }: { children: ReactNode }) {
-  const [user, setUser] = useState<User | null>(null);
-
-  useEffect(() => {
-    const storedUser = localStorage.getItem('gym_user');
-    if (storedUser) {
-      setUser(JSON.parse(storedUser));
-    }
-  }, []);
-
-  const login = (userData: User) => {
-    setUser(userData);
-    localStorage.setItem('gym_user', JSON.stringify(userData));
-    // Set default axios header
-    axios.defaults.headers.common['Authorization'] = `Bearer ${userData.token}`;
-  };
-
-  const logout = () => {
-    setUser(null);
-    localStorage.removeItem('gym_user');
-    delete axios.defaults.headers.common['Authorization'];
-  };
-
+function isValidStoredUser(value: unknown): value is User {
+  if (!value || typeof value !== 'object') return false;
+  const candidate = value as Record<string, unknown>;
   return (
-    <AuthContext.Provider value={{ user, login, logout, isAuthenticated: !!user }}>
-      {children}
-    </AuthContext.Provider>
+    typeof candidate.id === 'number' &&
+    typeof candidate.username === 'string' &&
+    typeof candidate.email === 'string' &&
+    typeof candidate.token === 'string' &&
+    Array.isArray(candidate.roles) &&
+    candidate.roles.every((role) => typeof role === 'string')
   );
 }
 
-export function useAuth() {
-  const context = useContext(AuthContext);
-  if (context === undefined) {
-    throw new Error('useAuth must be used within an AuthProvider');
+function loadStoredUser(): User | null {
+  try {
+    const stored = localStorage.getItem(STORAGE_KEY);
+    if (!stored) return null;
+    const parsed: unknown = JSON.parse(stored);
+    if (isValidStoredUser(parsed)) {
+      setAuthToken(parsed.token);
+      return parsed;
+    }
+    localStorage.removeItem(STORAGE_KEY);
+  } catch {
+    localStorage.removeItem(STORAGE_KEY);
   }
-  return context;
+  return null;
+}
+
+export function AuthProvider({ children }: { children: ReactNode }) {
+  const [user, setUser] = useState<User | null>(() => loadStoredUser());
+
+  const login = useCallback((userData: User) => {
+    setUser(userData);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(userData));
+    setAuthToken(userData.token);
+  }, []);
+
+  const logout = useCallback(() => {
+    setUser(null);
+    localStorage.removeItem(STORAGE_KEY);
+    setAuthToken(null);
+  }, []);
+
+  useEffect(() => {
+    setAuthToken(user?.token ?? null);
+  }, [user]);
+
+  useEffect(() => {
+    const interceptorId = api.interceptors.response.use(
+      (response) => response,
+      (error: unknown) => {
+        if (
+          axios.isAxiosError(error) &&
+          error.response?.status === 401 &&
+          user &&
+          !isDemoUser(user) &&
+          !error.config?.url?.includes('/api/auth/')
+        ) {
+          logout();
+        }
+        return Promise.reject(error);
+      }
+    );
+
+    return () => {
+      api.interceptors.response.eject(interceptorId);
+    };
+  }, [user, logout]);
+
+  return (
+    <AuthContext.Provider
+      value={{
+        user,
+        login,
+        logout,
+        isAuthenticated: !!user,
+        isDemoMode: isDemoUser(user),
+      }}
+    >
+      {children}
+    </AuthContext.Provider>
+  );
 }

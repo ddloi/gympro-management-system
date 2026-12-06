@@ -6,7 +6,7 @@ import Members from './pages/Members';
 import Login from './pages/Login';
 import BuyPackages from './pages/BuyPackages';
 import Classes from './pages/Classes';
-import { useAuth } from './context/AuthContext';
+import { useAuth } from './context/auth-context';
 
 function Sidebar() {
   const { logout, user } = useAuth();
