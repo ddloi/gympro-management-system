@@ -2,6 +2,7 @@
     "name":  "gym-pro-web-admin",
     "private":  true,
     "version":  "0.0.0",
+    "description":  "GymPro Web Admin portal built with React 19, TypeScript, and Vite.",
     "type":  "module",
     "scripts":  {
                     "dev":  "vite",
